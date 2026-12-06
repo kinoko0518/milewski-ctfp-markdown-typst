@@ -3,13 +3,6 @@ local function convert_latex_to_typst(text, is_math)
   -- 数式モード内ならそのまま、テキストモード内ならTypstのコマンド呼び出し用の#を付与
     local prefix = is_math and "" or "#"
 
-    -- pandocのバグ回避用（#issue 2）
-    if is_math then
-        text = text:gsub("\\circ%f[^%a]", "\\text{__COMPOSE__}")
-        text = text:gsub("\\in%f[^%a]", "\\text{__IN__}")
-        text = text:gsub("\\cong", "\\text{__CONG__}")
-    end
-
     -- \cat{...} -> cat(...)
     text = text:gsub("\\cat%s*(%b{})", function(b)
         return prefix .. "cat(" .. b:sub(2, -2) .. ")"
